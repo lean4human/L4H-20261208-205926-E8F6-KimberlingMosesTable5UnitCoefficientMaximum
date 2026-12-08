@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 1$, does every solution $(a,b)$ in the assumptions below satisfy",
+      "id": "shift-and-solutions",
+      "lean_fragment": "∀ (k : Nat), 1 ≤ k → ∀ (a b : Nat → Nat),\n    KimberlingMosesUnitSolution k a b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequences $(a_n)_{n\\ge 0}$ and $(b_n)_{n\\ge 0}$ are strictly increasing and take positive integer values. Their ranges partition the positive integers.",
+      "id": "complementarity",
+      "lean_fragment": "a_positive : ∀ n, 0 < a n\n  b_positive : ∀ n, 0 < b n\n  a_increasing : StrictMono a\n  b_increasing : StrictMono b\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_n=b_n+b_{n+k}\\qquad (n=0,1,2,\\ldots).$$",
+      "id": "unit-equation",
+      "lean_fragment": "first_b : b 0 = 1\n  equation : ∀ n, a n = b n + b (n + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, is $a_n-3n\\le k+2$ at every index $n\\ge 0$, with equality at $n=0$?",
+      "id": "attained-integer-maximum",
+      "lean_fragment": "a 0 = k + 2 ∧ ∀ n : Nat, (a n : Int) - 3 * (n : Int) ≤ (k : Int) + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81703ea1ab142d18042fef2df685756ddf1e84f4",
+  "reading": {
+    "en": {
+      "contribution": "This proposition asks whether the experimentally suggested maximum k+2 is valid for all indices and all positive shifts, and is attained at index zero.",
+      "credit": "Clark Kimberling and Peter J. C. Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §6 pp. 15–17, Table 5, and Program 7.5. The paper gives finite experimental evidence and cites Theorem 1 for unique existence at these parameters.",
+      "motivation": "Section 6 of Complementary Equations with Advanced Subscripts studies the deviation from the expected linear term. For unit coefficients at zero offset, the authors report a simple formula for its maximum.",
+      "statement": "For every integer $k\\ge 1$, does every solution $(a,b)$ in the assumptions below satisfy\n$$\\max_{n\\ge 0}(a_n-3n)=a_0=k+2\\,?$$\nThat is, is $a_n-3n\\le k+2$ at every index $n\\ge 0$, with equality at $n=0$?",
+      "title": "Kimberling–Moses Table 5 maximum for the unit-coefficient complementary equation"
+    },
+    "zh": {
+      "contribution": "本命题询问任意正整数下标偏移 k 及所有下标处的偏差是否都不超过 k+2，并且在下标零处达到该值。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses，Journal of Integer Sequences 24（2021），文章 21.3.3，第 6 节第 15–17 页、表 5 和程序 7.5。原作者提供有限计算证据，并引用定理 1 说明该参数下解的存在唯一性。",
+      "motivation": "原论文第 6 节研究互补方程数列相对线性主项的偏差。单位系数、零常数项时，表 5 给出了简单的最大值公式。",
+      "statement": "对每个整数 $k\\ge 1$，下列假设中的每组解 $(a,b)$ 是否都满足\n$$\\max_{n\\ge 0}(a_n-3n)=a_0=k+2\\,?$$\n也就是说，是否对每个 $n\\ge 0$ 都有 $a_n-3n\\le k+2$，且在 $n=0$ 处取等号？",
+      "title": "Kimberling–Moses 表 5 中单位系数互补方程的最大偏差"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205926-E8F6-KimberlingMosesTable5UnitCoefficientMaximum",
+  "review_scope": {
+    "boundary_cases": "The index zero is included and forces the proposed attained value. The k=1 solution has constant deviation 3. There is no truncation at the experimental cutoff.",
+    "correspondence": {
+      "conclusion": "a₀=k+2 and aₙ−3n≤k+2 for every n≥0, using integer subtraction.",
+      "correspondence": "The frozen manuscript, publication translations, portal preparation and formal target agree. The conjunction gives the stated attained maximum exactly.",
+      "definitions": "Increasing complementary enumerations of the positive integers, with b₀=1, as defined in §1 p. 2 and specified by (17).",
+      "hypotheses": "u=v=1 and c=0, k≥1, every natural index n, and both sequences strictly increasing, positive, disjoint and jointly covering all positive integers.",
+      "reviewer": "site-review-jJlGXk7iXdfMyA-JoNSOKAXWuxF3WdTh77O0Vs4GGy4",
+      "scope": "The all-index extrapolation of the unit-coefficient maximum, separate from the unnumbered non-unit unboundedness assertion, Table 6 nonzero offsets, Conjecture 20, and the unspecified unit minimum.",
+      "source_statement": "The displayed max{aₙ−3n}=a₀=k+2 in §6 p. 15 and the extrapolation immediately following Conjecture 20 on p. 17, with Table 5 at c=0."
+    },
+    "dependencies": "Target and partial proof independently compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The pinned TrureTuring declarations at 0f32282effa807a75103fd2a4049cebab2bf2f71 were checked separately.",
+    "domains": "Positive integer sequence values are encoded as natural numbers with positivity. Indices and shifts are natural numbers with k≥1. Deviations use signed integers.",
+    "nonvacuity": "For each k≥1, the explicit initial b prefix and the increasing mex construction described under unit-equation give a solution. Theorem 1 is also cited by the source on p. 16.",
+    "preparer": "site-publication-81703ea1ab142d18042fef2df685756ddf1e84f4",
+    "reviewer": "site-review-jJlGXk7iXdfMyA-JoNSOKAXWuxF3WdTh77O0Vs4GGy4",
+    "source_sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32",
+    "target_digest": "63ec5229944fd7f53aa6fe4de02c6b86aaad768c5c98e7c196403bbb2acf6c12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§6, printed p. 15, the displayed maximum after equation (17), Table 5 on printed p. 16, and the extrapolation immediately after Conjecture 20 on printed p. 17.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses gave the finite evidence in Table 5 and proposed the all-index maximum in §6. They also cite their Theorem 1 for existence and uniqueness at these parameters on p. 16. Attainment at zero follows directly from the recurrence and complementarity: a₀ = 1 + bₖ > bₖ forces b₀ through bₖ to be exactly 1 through k+1. The TrureTuring refutation cited here addresses the separate uniqueness threshold.",
+    "revision": "81703ea1ab142d18042fef2df685756ddf1e84f4",
+    "sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32"
+  },
+  "source_digest": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32",
+  "sources": {
+    "README.md": {
+      "sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Basic\nimport Mathlib.Order.Monotone.Basic\n\n/-- Equation (17) with u = v = 1 and c = 0, on zero-indexed sequences. -/\nstructure KimberlingMosesUnitSolution (k : Nat) (a b : Nat → Nat) : Prop where\n  a_positive : ∀ n, 0 < a n\n  b_positive : ∀ n, 0 < b n\n  a_increasing : StrictMono a\n  b_increasing : StrictMono b\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  first_b : b 0 = 1\n  equation : ∀ n, a n = b n + b (n + k)\n\n/-- The deviation uses integer subtraction. The maximum is attained at index zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Nat), 1 ≤ k → ∀ (a b : Nat → Nat),\n    KimberlingMosesUnitSolution k a b →\n      a 0 = k + 2 ∧ ∀ n : Nat, (a n : Int) - 3 * (n : Int) ≤ (k : Int) + 2\n",
+    "state": "preparing",
+    "target_digest": "63ec5229944fd7f53aa6fe4de02c6b86aaad768c5c98e7c196403bbb2acf6c12"
+  },
+  "target_id": "proposition"
+}

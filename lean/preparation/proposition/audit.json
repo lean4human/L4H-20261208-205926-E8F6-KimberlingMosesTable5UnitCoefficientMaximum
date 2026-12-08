@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=1 is included, k=0 is excluded. There is no finite upper bound on k.",
+      "clause": "shift-and-solutions",
+      "conclusion": "The implication asks for the proposed maximum of every admissible solution.",
+      "definitions": "The sequences are functions Nat → Nat, indexed from zero as in §1 and equation (17).",
+      "dependencies": "The fixed imports provide the natural and integer domains and strict monotonicity.",
+      "hypotheses": "KimberlingMosesUnitSolution records the complete assumptions of the frozen statement.",
+      "nonvacuity": "The authors explicitly apply their Theorem 1 to (17) at c ≥ 2−u−v. At (u,v,c)=(1,1,0), the direct mex construction also produces a solution for every k≥1.",
+      "quantifiers": "Every integer shift k at least 1 is represented by a natural k with 1 ≤ k, and every ordered pair of sequences is quantified.",
+      "scope_and_credit": "Clark Kimberling and Peter J. C. Moses, JIS 24 (2021), article 21.3.3, §6 pp. 15–17. The selected clause concerns the unnumbered Table 5 maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded as a sequence value by positivity, while zero is an admissible index.",
+      "clause": "complementarity",
+      "conclusion": "The maximum concerns the two increasing enumerations of these complementary sets.",
+      "definitions": "StrictMono is strict increase. Disjointness and coverage, together with positivity, make the ranges a partition of {1,2,…}.",
+      "dependencies": "Mathlib.Order.Monotone.Basic defines StrictMono.",
+      "hypotheses": "The infinite increasing complementary sequences from §1 p. 2 are exactly encoded by these six fields.",
+      "nonvacuity": "Every k≥1 admits the complementary pair constructed by recursively taking the next available positive b value and then computing the next a value.",
+      "quantifiers": "The conditions hold at every natural index and for every positive natural value.",
+      "scope_and_credit": "The definitions are those given by Kimberling and Moses in §1 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation at n=0 forces a₀=k+2. The recurrence includes bₙ₊ₖ and does not replace the advanced subscript with 2n.",
+      "clause": "unit-equation",
+      "conclusion": "The recurrence and complementary partition entail a₀=1+bₖ>bₖ. All positive integers through bₖ therefore occur in B and hence bₖ=k+1.",
+      "definitions": "Substitution of u=v=1 and c=0 in (17) gives exactly the displayed recurrence. Positive values permit natural addition and equality.",
+      "dependencies": "The defining equation uses only Nat addition. The independent partial Lean proof of the initial value compiles against the frozen Target.",
+      "hypotheses": "The initial condition b₀=1 is present. Table 5 and Program 7.5 use c=0.",
+      "nonvacuity": "Start with bⱼ=j+1 for 0≤j≤k and a₀=k+2. At n≥1 take bₙ₊ₖ to be the least integer above the previous b outside the preceding a values and put aₙ=bₙ+bₙ₊ₖ. Both sequences strictly increase, future a values exceed the current b, and every skipped integer belongs to A. Since B is unbounded, the ranges partition the positive integers.",
+      "quantifiers": "The equation is required at every n ∈ Nat, with a single fixed k for each pair.",
+      "scope_and_credit": "Equation (17), p. 15, Table 5, p. 16, and Program 7.5, pp. 19–20, are due to Kimberling and Moses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, the first conjunct gives equality. The seven unit rows k=1,…,7 of Table 5 report maxima 3,…,9. Independent simulation reproduces the table at both its printed prose endpoint 100000 and Program 7.5 endpoint 99998.",
+      "clause": "attained-integer-maximum",
+      "conclusion": "The conjunction explicitly states the value at index zero and the global upper bound k+2. Together they are equivalent to max over n≥0 of aₙ−3n = a₀ = k+2.",
+      "definitions": "Both aₙ and n are cast to Int before subtraction, so the deviation is a signed integer. An attained upper bound is the maximum.",
+      "dependencies": "Mathlib.Data.Int.Basic supplies signed integer arithmetic. The fixed TrureTuring Conjecture 20 refutation treats a uniqueness threshold at c=−2. Its other same-paper results treat the recurrence b₂ₙ+b₄ₙ+c.",
+      "hypotheses": "The same positive strictly increasing complementary pair, initial b value and unit recurrence remain in scope.",
+      "nonvacuity": "The explicit k=1 solution is aₙ=3n+3, bₙ=3⌊n/2⌋+1+(n mod 2). The direct construction provides solutions at every admissible shift. The partial Lean proof verifies the entire k=1 case, the initial value and the equivalence to an attained upper bound.",
+      "quantifiers": "The upper bound ranges over all natural n for every admissible k and solution.",
+      "scope_and_credit": "The maximum formula appears on p. 15 and the authors extrapolate Table 5 on p. 17. The finite table is evidence for the open all-index question. The general bound at k≥2 and n≥1 remains without a verified proof or disproof in the reviewed materials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a78679f2ae839f936ab25f091a8ddd8ffacee8d1506cce3d635e04f4e881f167",
+  "repository": "lean4human/L4H-20261208-205926-E8F6-KimberlingMosesTable5UnitCoefficientMaximum",
+  "reviewer_operation": "site-review-jJlGXk7iXdfMyA-JoNSOKAXWuxF3WdTh77O0Vs4GGy4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the journal PDF, verified the authors and publication date, examined §1, §6, Table 5 and Program 7.5, and compared the original publication request and response with the manuscript and Target at the review coordinates. The frozen Lean statement retains the positive shifts, the complete complementary recurrence including zero, the signed all-index bound and its attainment. The independent catalog comparison found no equivalent previously recorded proposition. The reviewed partial Lean results establish initial value, uniqueness, and the k=1 case. The fixed upstream declarations address separate conjectures. The registration as an unnumbered open question based on the authors’ experiments is faithful to the paper and current evidence.",
+  "source_digest": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32",
+  "target_id": "proposition"
+}
