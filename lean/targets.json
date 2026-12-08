@@ -24,6 +24,30 @@
           "value": "该命题用下标偏移量 k 控制数列在每个下标处相对 3n 的偏差，并给出达到此上界的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero is included and forces the proposed attained value. The k=1 solution has constant deviation 3. There is no truncation at the experimental cutoff.",
+        "correspondence": {
+          "conclusion": "a₀=k+2 and aₙ−3n≤k+2 for every n≥0, using integer subtraction.",
+          "correspondence": "The frozen manuscript, publication translations, portal preparation and formal target agree. The conjunction gives the stated attained maximum exactly.",
+          "definitions": "Increasing complementary enumerations of the positive integers, with b₀=1, as defined in §1 p. 2 and specified by (17).",
+          "hypotheses": "u=v=1 and c=0, k≥1, every natural index n, and both sequences strictly increasing, positive, disjoint and jointly covering all positive integers.",
+          "reviewer": "site-review-jJlGXk7iXdfMyA-JoNSOKAXWuxF3WdTh77O0Vs4GGy4",
+          "scope": "The all-index extrapolation of the unit-coefficient maximum, separate from the unnumbered non-unit unboundedness assertion, Table 6 nonzero offsets, Conjecture 20, and the unspecified unit minimum.",
+          "source_statement": "The displayed max{aₙ−3n}=a₀=k+2 in §6 p. 15 and the extrapolation immediately following Conjecture 20 on p. 17, with Table 5 at c=0."
+        },
+        "dependencies": "Target and partial proof independently compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The pinned TrureTuring declarations at 0f32282effa807a75103fd2a4049cebab2bf2f71 were checked separately.",
+        "domains": "Positive integer sequence values are encoded as natural numbers with positivity. Indices and shifts are natural numbers with k≥1. Deviations use signed integers.",
+        "evidence": {
+          "audit_sha256": "8e8f1e23f73c87be44df6612a55d4fe0391fa9f9bbbfc1565dfdfcc047348649",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a78679f2ae839f936ab25f091a8ddd8ffacee8d1506cce3d635e04f4e881f167"
+        },
+        "nonvacuity": "For each k≥1, the explicit initial b prefix and the increasing mex construction described under unit-equation give a solution. Theorem 1 is also cited by the source on p. 16.",
+        "preparer": "site-publication-81703ea1ab142d18042fef2df685756ddf1e84f4",
+        "reviewer": "site-review-jJlGXk7iXdfMyA-JoNSOKAXWuxF3WdTh77O0Vs4GGy4",
+        "source_sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32",
+        "target_digest": "63ec5229944fd7f53aa6fe4de02c6b86aaad768c5c98e7c196403bbb2acf6c12"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "81703ea1ab142d18042fef2df685756ddf1e84f4",
         "sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63ec5229944fd7f53aa6fe4de02c6b86aaad768c5c98e7c196403bbb2acf6c12"
     }
   }
