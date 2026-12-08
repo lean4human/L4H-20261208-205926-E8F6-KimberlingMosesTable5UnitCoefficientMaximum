@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205926-E8F6-KimberlingMosesTable5UnitCoefficientMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$, does every solution $(a,b)$ in the assumptions below satisfy\n$$\\max_{n\\ge 0}(a_n-3n)=a_0=k+2\\,?$$\nThat is, is $a_n-3n\\le k+2$ at every index $n\\ge 0$, with equality at $n=0$?",
+          "title": "Kimberling–Moses Table 5 maximum for the unit-coefficient complementary equation",
+          "value": "The proposed bound controls the deviation from 3n at every index by the subscript shift k and specifies an index where that bound is attained."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$，下列假设中的每组解 $(a,b)$ 是否都满足\n$$\\max_{n\\ge 0}(a_n-3n)=a_0=k+2\\,?$$\n也就是说，是否对每个 $n\\ge 0$ 都有 $a_n-3n\\le k+2$，且在 $n=0$ 处取等号？",
+          "title": "Kimberling–Moses 表 5 中单位系数互补方程的最大偏差",
+          "value": "该命题用下标偏移量 k 控制数列在每个下标处相对 3n 的偏差，并给出达到此上界的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§6, printed p. 15, the displayed maximum after equation (17), Table 5 on printed p. 16, and the extrapolation immediately after Conjecture 20 on printed p. 17.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses gave the finite evidence in Table 5 and proposed the all-index maximum in §6. They also cite their Theorem 1 for existence and uniqueness at these parameters on p. 16. Attainment at zero follows directly from the recurrence and complementarity: a₀ = 1 + bₖ > bₖ forces b₀ through bₖ to be exactly 1 through k+1. The TrureTuring refutation cited here addresses the separate uniqueness threshold.",
+        "revision": "81703ea1ab142d18042fef2df685756ddf1e84f4",
+        "sha256": "12fc94a19bcb646e9074286bb5154816c5af5e56eec7a7ac209a17125767fa32"
+      },
+      "state": "preparing",
+      "target_digest": "63ec5229944fd7f53aa6fe4de02c6b86aaad768c5c98e7c196403bbb2acf6c12"
+    }
+  }
 }
